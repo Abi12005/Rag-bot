@@ -1,0 +1,866 @@
+/* ============================================================
+   RAG DocChat AI — Electric Blue Professional Theme
+   styles/main.css
+   ============================================================
+   Glow policy:
+     ✅ AI Pet         — animated blue glow (inside its own HTML)
+     ✅ Process Docs   — animated pulse on primary button only
+     ✅ Clear Chat     — hover glow only
+     ✅ Chat Send btn  — hover glow only
+     ❌ ALL other panels, cards, labels, inputs, metrics → NO glow
+   ============================================================ */
+
+/* ── Variables ──────────────────────────────────────────────── */
+:root {
+  /* Electric blue palette */
+  --blue      : #3B82F6;
+  --blue-2    : #60A5FA;
+  --blue-3    : #2563EB;
+  --blue-dark : #1E3A8A;
+  --blue-dim  : #172554;
+
+  /* Backgrounds (Slate) */
+  --bg        : #0F172A;
+  --bg-sidebar: #1E293B;
+  --bg-card   : #1E293B;
+  --bg-card2  : #253347;
+  --bg-input  : #162032;
+  --bg-hover  : #2D3F55;
+
+  /* Text */
+  --text      : #F8FAFC;
+  --text-sub  : #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-dim  : #475569;
+
+  /* Borders — subtle, no glow */
+  --border    : rgba(59,130,246,0.18);
+  --border-2  : rgba(59,130,246,0.30);
+  --border-b  : rgba(59,130,246,0.55);
+
+  /* Glow — used ONLY on pet + 3 buttons */
+  --glow-btn  : 0 0 12px rgba(59,130,246,0.45);
+  --glow-btn-h: 0 0 20px rgba(59,130,246,0.60);
+
+  /* Shadows */
+  --shadow-sm : 0 1px 4px  rgba(0,0,0,0.5);
+  --shadow-md : 0 4px 16px rgba(0,0,0,0.4);
+
+  /* Status */
+  --ok   : #10B981;
+  --err  : #EF4444;
+  --warn : #F59E0B;
+
+  /* Radii */
+  --r-sm  : 8px;
+  --r-md  : 12px;
+  --r-lg  : 16px;
+  --r-xl  : 20px;
+  --r-full: 9999px;
+
+  --t: all 0.22s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Keyframes ──────────────────────────────────────────────── */
+/* Primary button pulse — ONLY applied to [kind="primary"] in sidebar */
+@keyframes btn-primary-pulse {
+  0%,100% { box-shadow: 0 0 8px  rgba(59,130,246,0.40); }
+  50%     { box-shadow: 0 0 18px rgba(59,130,246,0.65); }
+}
+
+/* Fade/slide for messages */
+@keyframes msg-in {
+  from { opacity:0; transform:translateY(7px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes scale-in {
+  from { transform:scale(.97); opacity:0; }
+  to   { transform:scale(1);   opacity:1; }
+}
+
+/* Progress shimmer */
+@keyframes shimmer {
+  0%   { background-position:-200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Upload border breathe — subtle, no glow */
+@keyframes upload-breathe {
+  0%,100% { border-color: rgba(59,130,246,0.25); }
+  50%     { border-color: rgba(59,130,246,0.50); }
+}
+
+/* Status blink for brand dot */
+@keyframes dot-blink {
+  0%,100% { opacity:1; } 50% { opacity:.4; }
+}
+
+/* ── Box-sizing ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box !important; }
+
+/* ── Base ────────────────────────────────────────────────────── */
+html, body, [data-testid="stApp"] {
+  font-family : 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  background-color: var(--bg) !important;
+  color       : var(--text) !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-x  : hidden !important;
+}
+p, li, span, div {
+  overflow-wrap: break-word !important;
+  word-break   : break-word !important;
+}
+[data-testid="stHorizontalBlock"] > div,
+[data-testid="stColumn"] { min-width: 0 !important; }
+
+/* ── Header / sidebar toggle ─────────────────────────────────── */
+#MainMenu { visibility: hidden !important; }
+footer    { visibility: hidden !important; }
+header[data-testid="stHeader"] {
+  height: 0 !important; min-height: 0 !important;
+  padding: 0 !important; overflow: visible !important;
+  background: transparent !important;
+}
+header[data-testid="stHeader"] * {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+[data-testid="collapsedControl"],
+[data-testid="collapsedControl"] button,
+[data-testid="collapsedControl"] svg {
+  display        : flex !important;
+  visibility     : visible !important;
+  opacity        : 1 !important;
+  z-index        : 99999 !important;
+  pointer-events : auto !important;
+}
+[data-testid="collapsedControl"] button {
+  background    : var(--bg-card) !important;
+  border        : 1px solid var(--border) !important;
+  border-radius : 0 var(--r-sm) var(--r-sm) 0 !important;
+  color         : var(--text-muted) !important;
+  transition    : var(--t) !important;
+}
+[data-testid="collapsedControl"] button:hover {
+  border-color: var(--blue) !important;
+  color       : var(--blue) !important;
+}
+[data-testid="stSidebar"] { display: flex !important; }
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: var(--bg); }
+::-webkit-scrollbar-thumb  {
+  background   : var(--blue-3);
+  border-radius: var(--r-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+
+/* ── Layout ──────────────────────────────────────────────────── */
+.main .block-container {
+  padding   : 1rem 1.5rem !important;
+  max-width : 100% !important;
+  overflow-x: hidden !important;
+}
+.element-container {
+  min-width  : 0 !important;
+  box-sizing : border-box !important;
+}
+hr {
+  border    : none !important;
+  border-top: 1px solid var(--border) !important;
+  margin    : 0.75rem 0 !important;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background  : var(--bg-sidebar) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow  : 2px 0 16px rgba(0,0,0,0.4) !important;
+  overflow-x  : hidden !important;
+}
+[data-testid="stSidebar"] .block-container {
+  padding   : 0.5rem 1rem 2rem !important;
+  width     : 100% !important;
+  overflow-x: hidden !important;
+}
+[data-testid="stSidebar"] .block-container > div {
+  width     : 100% !important;
+  max-width : 100% !important;
+  min-width : 0 !important;
+}
+/* Section labels — clean, no glow */
+[data-testid="stSidebar"] h3 {
+  font-size      : 0.68rem !important;
+  font-weight    : 600 !important;
+  color          : var(--text-muted) !important;
+  letter-spacing : 1.5px !important;
+  text-transform : uppercase !important;
+  border-bottom  : 1px solid var(--border) !important;
+  padding-bottom : 5px !important;
+  margin-bottom  : 8px !important;
+}
+[data-testid="stSidebar"] .stMarkdown p {
+  color        : var(--text-sub) !important;
+  font-size    : 0.82rem !important;
+  overflow-wrap: break-word !important;
+}
+[data-testid="stSidebar"] .stCaption {
+  color    : var(--text-dim) !important;
+  font-size: 0.68rem !important;
+}
+[data-testid="stSidebar"] .element-container:empty,
+[data-testid="stSidebar"] .stEmpty {
+  display : none !important;
+  height  : 0 !important;
+  margin  : 0 !important;
+  padding : 0 !important;
+}
+
+/* ── Typography ──────────────────────────────────────────────── */
+h1, h2, h3 { color: var(--text) !important; overflow-wrap: break-word !important; }
+p, li, span { color: var(--text) !important; }
+.stMarkdown p {
+  color      : var(--text-sub) !important;
+  font-size  : 0.88rem !important;
+  line-height: 1.6 !important;
+}
+.stCaption, small { color: var(--text-muted) !important; font-size: 0.7rem !important; }
+
+/* ── Buttons — default (no glow) ─────────────────────────────── */
+.stButton > button {
+  background   : var(--bg-card2) !important;
+  border       : 1px solid var(--border) !important;
+  color        : var(--text-sub) !important;
+  border-radius: var(--r-sm) !important;
+  font-size    : 0.82rem !important;
+  font-weight  : 500 !important;
+  line-height  : 1.4 !important;
+  transition   : var(--t) !important;
+  white-space  : nowrap !important;
+  overflow     : hidden !important;
+  text-overflow: ellipsis !important;
+  width        : 100% !important;
+  min-width    : 0 !important;
+  /* NO glow by default */
+}
+.stButton > button:hover {
+  background  : var(--bg-hover) !important;
+  border-color: var(--border-2) !important;
+  color       : var(--text) !important;
+}
+.stButton > button:active { transform: scale(0.97) !important; }
+
+/* ── PRIMARY button (Process Documents) — glow ✅ ──────────────
+   Only [kind="primary"] in sidebar gets the animated pulse.      */
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+  background   : linear-gradient(135deg, var(--blue-dark), var(--blue-3)) !important;
+  border       : 1px solid var(--blue) !important;
+  color        : #ffffff !important;
+  font-weight  : 600 !important;
+  margin-top   : 8px !important;   /* space above button */
+  margin-bottom: 6px !important;   /* space below button, before progress */
+  /* NO glow animation — clean professional button */
+}
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
+  background: linear-gradient(135deg, var(--blue-3), var(--blue)) !important;
+  box-shadow: var(--glow-btn-h) !important;
+  animation : none !important;
+}
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:disabled {
+  background: var(--bg-card2) !important;
+  border    : 1px solid var(--border) !important;
+  color     : var(--text-dim) !important;
+  animation : none !important;
+  box-shadow: none !important;
+}
+
+/* ── Clear Chat button — hover glow only ✅ ─────────────────── */
+[data-testid="stSidebar"] .stButton > button:not([kind="primary"]):first-child:hover,
+[data-testid="stSidebar"] .stButton > button:not([kind="primary"]):hover {
+  border-color: var(--blue) !important;
+  color       : var(--blue-2) !important;
+  box-shadow  : 0 0 10px rgba(59,130,246,0.30) !important;
+}
+
+/* ── Download button ─────────────────────────────────────────── */
+.stDownloadButton > button {
+  background   : var(--bg-card2) !important;
+  border       : 1px solid var(--border) !important;
+  color        : var(--text-sub) !important;
+  border-radius: var(--r-sm) !important;
+  font-size    : 0.78rem !important;
+  transition   : var(--t) !important;
+  white-space  : nowrap !important;
+}
+.stDownloadButton > button:hover {
+  border-color: var(--border-2) !important;
+  color       : var(--blue-2) !important;
+}
+
+/* ── Selectbox ───────────────────────────────────────────────── */
+.stSelectbox > div > div {
+  background   : var(--bg-input) !important;
+  border       : 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  color        : var(--text) !important;
+  font-size    : 0.85rem !important;
+  transition   : var(--t) !important;
+  min-width    : 0 !important;
+}
+.stSelectbox > div > div:hover {
+  border-color: var(--border-2) !important;
+}
+.stSelectbox > div > div:focus-within {
+  border-color: var(--blue) !important;
+  box-shadow  : 0 0 0 3px rgba(59,130,246,0.12) !important;
+  /* NO animation — clean focus ring only */
+}
+.stSelectbox label {
+  color         : var(--text-muted) !important;
+  font-size     : 0.72rem !important;
+  font-weight   : 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  /* NO text-shadow */
+}
+
+/* ── Sliders (Temperature + Max Tokens) ─────────────────────── */
+.stSlider > div > div > div {
+  background   : var(--bg-hover) !important;
+  border-radius: var(--r-full) !important;
+}
+.stSlider > div > div > div > div {
+  background   : linear-gradient(90deg, var(--blue-3), var(--blue)) !important;
+  border-radius: var(--r-full) !important;
+  /* NO glow/box-shadow */
+}
+div[role="slider"] {
+  background: var(--blue) !important;
+  border    : 2px solid var(--bg) !important;
+  /* NO box-shadow */
+}
+.stSlider label {
+  color         : var(--text-muted) !important;
+  font-size     : 0.72rem !important;
+  font-weight   : 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  /* NO text-shadow */
+}
+/* Ensure slider value doesn't overlap label */
+.stSlider [data-testid="stTickBarMin"],
+.stSlider [data-testid="stTickBarMax"] {
+  color    : var(--text-dim) !important;
+  font-size: 0.65rem !important;
+}
+
+/* ── File uploader ───────────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+  background   : var(--bg-card2) !important;
+  border       : 2px dashed rgba(59,130,246,0.30) !important;
+  border-radius: var(--r-md) !important;
+  padding      : 0.6rem !important;
+  transition   : var(--t) !important;
+  animation    : upload-breathe 4s ease-in-out infinite !important;
+  overflow     : hidden !important;
+}
+[data-testid="stFileUploader"]:hover {
+  border-color: var(--blue) !important;
+  background  : rgba(59,130,246,0.04) !important;
+  animation   : none !important;
+  /* NO glow */
+}
+[data-testid="stFileUploaderDropInstructions"] {
+  color    : var(--blue-2) !important;
+  font-size: 0.78rem !important;
+}
+[data-testid="stFileUploader"] label {
+  color      : var(--text-sub) !important;
+  font-weight: 600 !important;
+}
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] span {
+  white-space  : nowrap !important;
+  overflow     : hidden !important;
+  text-overflow: ellipsis !important;
+  display      : block !important;
+  max-width    : 100% !important;
+}
+[data-testid="stFileUploader"] button {
+  background   : var(--blue-3) !important;
+  border       : none !important;
+  color        : #fff !important;
+  border-radius: 6px !important;
+  font-weight  : 600 !important;
+}
+
+/* ── Progress bar ────────────────────────────────────────────── */
+.stProgress > div {
+  background   : var(--bg-card2) !important;
+  border-radius: var(--r-full) !important;
+  height       : 5px !important;
+}
+.stProgress > div > div {
+  background-size : 200% auto !important;
+  background-image: linear-gradient(
+    90deg, var(--blue-dark), var(--blue-3), var(--blue), var(--blue-3)
+  ) !important;
+  border-radius: var(--r-full) !important;
+  animation    : shimmer 2s linear infinite !important;
+  /* NO glow */
+}
+
+/* ── Chat input ──────────────────────────────────────────────── */
+[data-testid="stChatInput"] {
+  background   : var(--bg-input) !important;
+  border       : 1.5px solid var(--border) !important;
+  border-radius: var(--r-xl) !important;
+  transition   : var(--t) !important;
+  width        : 100% !important;
+  margin-bottom: 0.25rem !important;
+  /* NO animation */
+}
+[data-testid="stChatInput"]:focus-within {
+  border-color: var(--blue) !important;
+  box-shadow  : 0 0 0 3px rgba(59,130,246,0.10) !important;
+  /* Static focus ring — NO animation */
+}
+[data-testid="stChatInput"] textarea {
+  background  : transparent !important;
+  color       : var(--text) !important;
+  caret-color : var(--blue) !important;
+  font-size   : 0.9rem !important;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+  color: var(--text-dim) !important;
+}
+/* Send button — hover glow only ✅ */
+[data-testid="stChatInput"] button {
+  background   : var(--blue-3) !important;
+  border       : none !important;
+  border-radius: var(--r-sm) !important;
+  color        : #fff !important;
+  transition   : var(--t) !important;
+}
+[data-testid="stChatInput"] button:hover {
+  background: var(--blue) !important;
+  box-shadow: 0 0 12px rgba(59,130,246,0.50) !important;
+}
+
+/* ── Chat messages ───────────────────────────────────────────── */
+[data-testid="stChatMessage"] {
+  border-radius: var(--r-md) !important;
+  margin-bottom: 10px !important;
+  animation    : msg-in 0.28s ease-out !important;
+  transition   : var(--t) !important;
+  box-sizing   : border-box !important;
+  width        : 100% !important;
+  overflow     : hidden !important;
+  /* NO glow on messages */
+}
+[data-testid="stChatMessage"] p {
+  color        : var(--text) !important;
+  font-size    : 0.92rem !important;
+  line-height  : 1.7 !important;
+  overflow-wrap: break-word !important;
+  word-break   : break-word !important;
+  white-space  : pre-wrap !important;
+}
+[data-testid="stChatMessage"] pre,
+[data-testid="stChatMessage"] code {
+  overflow-x: auto !important;
+  max-width : 100% !important;
+}
+/* AI message */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
+  background  : var(--bg-card2) !important;
+  border      : 1px solid var(--border) !important;
+  border-left : 3px solid var(--blue) !important;
+  box-shadow  : var(--shadow-sm) !important;
+}
+/* User message */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+  background  : var(--bg-input) !important;
+  border      : 1px solid var(--border) !important;
+  border-right: 3px solid var(--blue-2) !important;
+  box-shadow  : var(--shadow-sm) !important;
+}
+[data-testid="stChatMessage"] .stCaption {
+  color    : var(--text-dim) !important;
+  font-size: 0.68rem !important;
+}
+[data-testid="chatAvatarIcon-assistant"],
+[data-testid="chatAvatarIcon-user"] { flex-shrink: 0 !important; }
+
+/* Spinner — hide (we use st.status instead) */
+.stSpinner { display: none !important; }
+
+/* ── st.status (live search indicator) ──────────────────────── */
+[data-testid="stStatusWidget"],
+.stStatus {
+  background  : var(--bg-card2) !important;
+  border      : 1px solid var(--border) !important;
+  border-left : 3px solid var(--blue) !important;
+  border-radius: var(--r-sm) !important;
+  color       : var(--text-sub) !important;
+  font-size   : 0.82rem !important;
+  /* NO glow */
+}
+
+/* ── Alerts ──────────────────────────────────────────────────── */
+.stInfo {
+  background  : rgba(59,130,246,0.06) !important;
+  border      : 1px solid rgba(59,130,246,0.20) !important;
+  border-left : 3px solid var(--blue) !important;
+  border-radius: var(--r-sm) !important;
+  color       : var(--text-sub) !important;
+  font-size   : 0.8rem !important;
+}
+.stSuccess {
+  background  : rgba(16,185,129,0.06) !important;
+  border      : 1px solid rgba(16,185,129,0.22) !important;
+  border-left : 3px solid var(--ok) !important;
+  border-radius: var(--r-sm) !important;
+  color       : #6EE7B7 !important;
+}
+.stError {
+  background  : rgba(239,68,68,0.07) !important;
+  border      : 1px solid rgba(239,68,68,0.22) !important;
+  border-left : 3px solid var(--err) !important;
+  border-radius: var(--r-sm) !important;
+  color       : #FCA5A5 !important;
+}
+.stWarning {
+  background  : rgba(245,158,11,0.07) !important;
+  border      : 1px solid rgba(245,158,11,0.22) !important;
+  border-left : 3px solid var(--warn) !important;
+  border-radius: var(--r-sm) !important;
+  color       : #FCD34D !important;
+}
+
+/* ── Expander ────────────────────────────────────────────────── */
+.streamlit-expanderHeader {
+  background   : var(--bg-card2) !important;
+  border       : 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  color        : var(--text-sub) !important;
+  font-size    : 0.8rem !important;
+  font-weight  : 600 !important;
+  transition   : var(--t) !important;
+}
+.streamlit-expanderHeader:hover {
+  border-color: var(--border-2) !important;
+  color       : var(--text) !important;
+}
+.streamlit-expanderContent {
+  background   : var(--bg-card2) !important;
+  border       : 1px solid var(--border) !important;
+  border-top   : none !important;
+  border-radius: 0 0 var(--r-sm) var(--r-sm) !important;
+}
+
+/* ── Metrics ─────────────────────────────────────────────────── */
+[data-testid="stMetric"] {
+  background   : var(--bg-card2) !important;
+  border       : 1px solid var(--border) !important;
+  border-radius: var(--r-md) !important;
+  padding      : 12px 14px !important;
+  box-shadow   : var(--shadow-sm) !important;
+  transition   : var(--t) !important;
+  min-width    : 0 !important;
+  overflow     : hidden !important;
+  /* NO glow */
+}
+[data-testid="stMetric"]:hover {
+  border-color: var(--border-2) !important;
+}
+[data-testid="stMetricValue"] {
+  color         : var(--blue-2) !important;
+  font-weight   : 700 !important;
+  font-size     : 1.4rem !important;
+  white-space   : nowrap !important;
+  overflow      : hidden !important;
+  text-overflow : ellipsis !important;
+  /* NO text-shadow/glow */
+}
+[data-testid="stMetricLabel"] {
+  color         : var(--text-muted) !important;
+  font-size     : 0.68rem !important;
+  font-weight   : 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+}
+
+/* ── Stacks ──────────────────────────────────────────────────── */
+[data-testid="stVerticalBlock"]   { gap: 0.45rem !important; width: 100% !important; }
+[data-testid="stHorizontalBlock"] { align-items: stretch !important; gap: 0.5rem !important; }
+[data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+  min-width: 0 !important;
+  flex     : 1 1 0 !important;
+}
+
+/* ── Main header ─────────────────────────────────────────────── */
+.main-header {
+  background   : var(--bg-card);
+  border       : 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding      : 22px 28px;
+  margin-bottom: 18px;
+  text-align   : center;
+  position     : relative;
+  overflow     : visible;
+  width        : 100%;
+  box-sizing   : border-box;
+  /* NO glow — clean card only */
+}
+.main-header::before {
+  content      : '';
+  position     : absolute;
+  top:0; left:0; right:0; height:2px;
+  background   : linear-gradient(90deg, transparent, var(--blue-3), var(--blue), transparent);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.main-title {
+  font-size   : clamp(1.2rem, 3vw, 1.8rem);
+  font-weight : 700;
+  color       : var(--text) !important;
+  margin      : 0 0 5px;
+  letter-spacing: -0.5px;
+  overflow-wrap: break-word;
+}
+.accent {
+  background             : linear-gradient(135deg, var(--blue), var(--blue-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip        : text;
+}
+.main-sub { font-size: 0.84rem; color: var(--text-muted) !important; margin: 0; }
+
+/* ── Context bar ─────────────────────────────────────────────── */
+.ctx-bar {
+  background  : var(--bg-card2);
+  border      : 1px solid var(--border);
+  border-left : 3px solid var(--blue-3);
+  border-radius: var(--r-sm);
+  padding     : 8px 14px;
+  font-size   : 0.78rem;
+  color       : var(--text-muted);
+  margin-bottom: 14px;
+  overflow-wrap: break-word;
+  width        : 100%;
+  box-sizing   : border-box;
+}
+.ctx-bar strong { color: var(--blue-2); }
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding   : 3rem 1.5rem;
+  animation : fade-in 0.5s ease-out;
+}
+.empty-icon    { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; line-height: 1; }
+.empty-state h3 {
+  color       : var(--text) !important;
+  font-size   : 1.2rem !important;
+  font-weight : 700 !important;
+  margin-bottom: 0.5rem !important;
+}
+.empty-state p  { color: var(--text-muted) !important; font-size: 0.88rem !important; line-height: 1.6 !important; }
+.feature-grid {
+  display              : grid;
+  grid-template-columns: repeat(2,1fr);
+  gap                  : 10px;
+  margin-top           : 1.5rem;
+  width                : 100%;
+  max-width            : 540px;
+  margin-left          : auto;
+  margin-right         : auto;
+  text-align           : left;
+}
+.feat-card {
+  background   : var(--bg-card2);
+  border       : 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding      : 14px;
+  font-size    : 0.82rem;
+  color        : var(--text-muted);
+  line-height  : 1.55;
+  transition   : var(--t);
+  min-width    : 0;
+  overflow     : hidden;
+  overflow-wrap: break-word;
+  animation    : scale-in 0.35s ease-out;
+  /* NO glow */
+}
+.feat-card:hover {
+  border-color: var(--border-2);
+  background  : var(--bg-hover);
+}
+.feat-card strong { color: var(--blue-2); display: block; margin-bottom: 4px; font-size: 0.85rem; }
+
+/* ── File chip ───────────────────────────────────────────────── */
+.file-chip {
+  display     : flex;
+  align-items : center;
+  gap         : 8px;
+  background  : var(--bg-card2);
+  border      : 1px solid var(--border);
+  border-radius: 6px;
+  padding     : 5px 10px;
+  margin      : 3px 0;
+  font-size   : 0.78rem;
+  color       : var(--text-sub);
+  transition  : var(--t);
+  width       : 100%;
+  min-width   : 0;
+  overflow    : hidden;
+  box-sizing  : border-box;
+}
+.file-chip:hover { border-color: var(--border-2); background: var(--bg-hover); }
+.chip-name {
+  flex         : 1;
+  min-width    : 0;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+  white-space  : nowrap;
+  display      : block;
+}
+.sz { color: var(--text-dim); font-size: 0.68rem; flex-shrink: 0; white-space: nowrap; margin-left: auto; }
+
+/* ── Welcome message ─────────────────────────────────────────── */
+.welcome-msg {
+  background  : var(--bg-card2);
+  border      : 1px solid var(--border);
+  border-left : 3px solid var(--blue);
+  border-radius: var(--r-md);
+  padding     : 13px 16px;
+  font-size   : 0.88rem;
+  color       : var(--text-sub);
+  line-height : 1.6;
+  animation   : msg-in 0.4s ease-out;
+  overflow-wrap: break-word;
+  width        : 100%;
+  box-sizing   : border-box;
+}
+.welcome-msg strong { color: var(--blue-2); }
+
+/* ── Sidebar brand ───────────────────────────────────────────── */
+.sidebar-brand {
+  text-align: center;
+  padding   : 4px 0 8px;
+  width     : 100%;
+  overflow  : hidden;
+}
+.brand-name {
+  font-size    : 0.88rem;
+  font-weight  : 700;
+  color        : var(--text) !important;
+  white-space  : nowrap;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+  display      : block;
+}
+.brand-status {
+  font-size     : 0.68rem;
+  color         : var(--text-dim);
+  margin-top    : 3px;
+  display       : flex;
+  align-items   : center;
+  justify-content: center;
+  gap           : 5px;
+}
+.b-dot {
+  width        : 6px;
+  height       : 6px;
+  border-radius: 50%;
+  background   : var(--ok);
+  display      : inline-block;
+  flex-shrink  : 0;
+  animation    : dot-blink 2.5s ease-in-out infinite;
+}
+
+/* ── Processing progress block ───────────────────────────────── */
+/*
+  Layout order enforced:
+    [Process Docs button]   ← margin-top/bottom set on button
+    [.proc-block]           ← immediately below button
+      .proc-bar-track       ← progress bar
+      .proc-pct             ← percentage text
+      .proc-step            ← status card
+*/
+.proc-block {
+  display       : flex;
+  flex-direction: column;
+  gap           : 6px;
+  width         : 100%;
+  padding       : 4px 0;
+  box-sizing    : border-box;
+  overflow      : hidden;
+  isolation     : isolate;
+  /* NO glow */
+}
+.proc-bar-track {
+  width        : 100%;
+  height       : 5px;
+  background   : var(--bg-card);
+  border-radius: var(--r-full);
+  overflow     : hidden;
+}
+.proc-bar-fill {
+  height       : 100%;
+  min-width    : 2%;
+  background   : linear-gradient(90deg, var(--blue-dark), var(--blue));
+  border-radius: var(--r-full);
+  transition   : width 0.4s ease;
+  /* NO glow/box-shadow */
+}
+.proc-pct {
+  font-size  : 0.72rem;
+  font-weight: 600;
+  color      : var(--blue-2);
+  padding    : 0 2px;
+}
+.proc-step {
+  display     : flex;
+  align-items : center;
+  gap         : 8px;
+  padding     : 9px 12px;
+  border-radius: 8px;
+  font-size   : 0.81rem;
+  font-weight : 500;
+  line-height : 1.4;
+  overflow-wrap: break-word;
+  box-sizing  : border-box;
+}
+.proc-step--info    { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.18); color: var(--text-sub); }
+.proc-step--success { background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.20); color: #6EE7B7; }
+.proc-step--error   { background: rgba(239,68,68,0.07);  border: 1px solid rgba(239,68,68,0.20);  color: #FCA5A5; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (min-width: 1400px) {
+  .main .block-container { max-width: 1200px !important; margin: 0 auto !important; }
+}
+@media (max-width: 1024px) {
+  .main-title { font-size: clamp(1.1rem, 2.5vw, 1.5rem) !important; }
+  .feat-card  { font-size: 0.8rem; padding: 12px; }
+}
+@media (max-width: 768px) {
+  .main-title   { font-size: 1.2rem !important; letter-spacing: 0 !important; }
+  .feature-grid { grid-template-columns: 1fr; max-width: 100%; }
+  .main-header  { padding: 16px 14px; }
+  .ctx-bar      { font-size: 0.72rem; }
+  [data-testid="stMetricValue"] { font-size: 1.1rem !important; }
+}
+@media (max-width: 480px) {
+  .main-title  { font-size: 1rem !important; }
+  .feat-card   { font-size: 0.76rem; padding: 10px; }
+  .main-header { padding: 14px 10px; }
+  .file-chip   { font-size: 0.72rem; }
+}
+@media (max-width: 360px) {
+  [data-testid="stSidebar"] .block-container { padding: 0.4rem 0.6rem 1.5rem !important; }
+}
